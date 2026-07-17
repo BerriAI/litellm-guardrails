@@ -30,6 +30,7 @@ Learn more: [LiteLLM Custom Code Guardrails Documentation](https://docs.litellm.
 | `code_detector` | 📝 Content | Response | Detects code and blocks dangerous languages |
 | `rate_limit_by_user` | ⏱️ Rate Limiting | Request | Per-user rate limiting template |
 | `response_formatter` | ✨ Formatting | Response | Cleans and formats LLM responses |
+| `fangcun_guard` | 🛡️ Moderation | Request | FangcunGuard (F1 91.1, ~8ms, 10 categories, Chinese-optimized) by FangcunLeap / Tsinghua IIIS |
 
 ## Quick Start
 
