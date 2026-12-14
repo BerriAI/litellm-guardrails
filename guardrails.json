@@ -3,7 +3,12 @@
     "name": "PII Detector",
     "description": "Detects and blocks personally identifiable information like SSNs, credit cards, and phone numbers",
     "category": "security",
-    "tags": ["pii", "privacy", "compliance", "gdpr"],
+    "tags": [
+      "pii",
+      "privacy",
+      "compliance",
+      "gdpr"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "request",
@@ -13,7 +18,12 @@
     "name": "PII Redactor",
     "description": "Redacts PII from inputs by replacing with [REDACTED] markers",
     "category": "security",
-    "tags": ["pii", "privacy", "redaction", "masking"],
+    "tags": [
+      "pii",
+      "privacy",
+      "redaction",
+      "masking"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "request",
@@ -23,7 +33,12 @@
     "name": "Prompt Injection Detector",
     "description": "Detects common prompt injection patterns and jailbreak attempts",
     "category": "security",
-    "tags": ["injection", "jailbreak", "security", "safety"],
+    "tags": [
+      "injection",
+      "jailbreak",
+      "security",
+      "safety"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "request",
@@ -33,7 +48,12 @@
     "name": "URL Validator",
     "description": "Validates and filters URLs in requests, blocking suspicious domains",
     "category": "security",
-    "tags": ["url", "validation", "phishing", "security"],
+    "tags": [
+      "url",
+      "validation",
+      "phishing",
+      "security"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "request",
@@ -43,7 +63,12 @@
     "name": "JSON Schema Validator",
     "description": "Validates that LLM responses conform to a specified JSON schema",
     "category": "validation",
-    "tags": ["json", "schema", "validation", "structured-output"],
+    "tags": [
+      "json",
+      "schema",
+      "validation",
+      "structured-output"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "response",
@@ -53,7 +78,12 @@
     "name": "Code Detector",
     "description": "Detects code in responses and optionally blocks or flags certain languages",
     "category": "content",
-    "tags": ["code", "detection", "programming", "safety"],
+    "tags": [
+      "code",
+      "detection",
+      "programming",
+      "safety"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "response",
@@ -63,7 +93,12 @@
     "name": "Rate Limit by User",
     "description": "Implements per-user rate limiting using request metadata",
     "category": "rate-limiting",
-    "tags": ["rate-limit", "quota", "usage", "cost-control"],
+    "tags": [
+      "rate-limit",
+      "quota",
+      "usage",
+      "cost-control"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "request",
@@ -73,7 +108,12 @@
     "name": "Toxic Content Filter",
     "description": "Filters toxic, offensive, or inappropriate content using keyword matching",
     "category": "moderation",
-    "tags": ["toxic", "moderation", "content-filter", "safety"],
+    "tags": [
+      "toxic",
+      "moderation",
+      "content-filter",
+      "safety"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "both",
@@ -83,7 +123,12 @@
     "name": "Word Count Limit",
     "description": "Enforces maximum word count on inputs or outputs",
     "category": "validation",
-    "tags": ["length", "limit", "validation", "cost-control"],
+    "tags": [
+      "length",
+      "limit",
+      "validation",
+      "cost-control"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "both",
@@ -93,7 +138,12 @@
     "name": "Language Detector",
     "description": "Detects and optionally restricts content to specific languages",
     "category": "validation",
-    "tags": ["language", "i18n", "localization", "validation"],
+    "tags": [
+      "language",
+      "i18n",
+      "localization",
+      "validation"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "request",
@@ -103,7 +153,12 @@
     "name": "API Key Detector",
     "description": "Detects and blocks accidental API key exposure in prompts",
     "category": "security",
-    "tags": ["api-key", "secrets", "security", "leak-prevention"],
+    "tags": [
+      "api-key",
+      "secrets",
+      "security",
+      "leak-prevention"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "request",
@@ -113,10 +168,33 @@
     "name": "Response Formatter",
     "description": "Formats and cleans LLM responses (removes markdown, extra whitespace, etc.)",
     "category": "formatting",
-    "tags": ["format", "clean", "markdown", "output"],
+    "tags": [
+      "format",
+      "clean",
+      "markdown",
+      "output"
+    ],
     "author": "LiteLLM",
     "version": "1.0.0",
     "input_type": "response",
     "code": "def apply_guardrail(inputs, request_data, input_type):\n    \"\"\"Clean and format response text\"\"\"\n    texts = inputs.get('texts', [])\n    modified_texts = []\n    \n    for text in texts:\n        # Remove markdown code blocks if requested\n        metadata = request_data.get('metadata', {})\n        if metadata.get('strip_markdown', False):\n            text = regex_replace(r'```[a-z]*\\n?', '', text)\n            text = regex_replace(r'```', '', text)\n            text = regex_replace(r'\\*\\*([^*]+)\\*\\*', r'\\1', text)  # Bold\n            text = regex_replace(r'\\*([^*]+)\\*', r'\\1', text)  # Italic\n        \n        # Normalize whitespace\n        text = regex_replace(r'\\n{3,}', '\\n\\n', text)\n        text = regex_replace(r' {2,}', ' ', text)\n        \n        modified_texts.append(text.strip())\n    \n    return modify(texts=modified_texts)"
+  },
+  "indian_pii_redactor": {
+    "name": "Indian PII Redactor (SovereignPII)",
+    "description": "Redacts Indian PII (Verhoeff Aadhaar, PAN, +91 phones, UPI IDs, IFSC, Voter ID, Driving License, Passport) for DPDP Act compliance. For neural Hinglish/multi-script NER see https://github.com/rushin-07/sovereign-pii",
+    "category": "security",
+    "tags": [
+      "pii",
+      "india",
+      "dpdp",
+      "aadhaar",
+      "pan",
+      "privacy",
+      "redaction"
+    ],
+    "author": "Rushin Kamani (@rushin-07)",
+    "version": "1.0.0",
+    "input_type": "request",
+    "code": "def apply_guardrail(inputs, request_data, input_type):\n    \"\"\"Redact Indian PII identifiers (Aadhaar Verhoeff, PAN, +91 Mobile, UPI, IFSC, Voter ID, DL, Passport, Email).\n\n    Args:\n        inputs: Dict with 'texts', 'images', 'tool_calls' lists\n        request_data: Full request payload with metadata\n        input_type: \"request\" or \"response\"\n\n    Returns:\n        modify(texts=...) if any PII was redacted, otherwise allow()\n    \"\"\"\n    verhoeff_d = [\n        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],\n        [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],\n        [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],\n        [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],\n        [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],\n        [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],\n        [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],\n        [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],\n        [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],\n        [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],\n    ]\n    verhoeff_p = [\n        [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],\n        [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],\n        [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],\n        [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],\n        [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],\n        [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],\n        [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],\n        [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],\n    ]\n    indian_states = {\n        \"AP\", \"AR\", \"AS\", \"BR\", \"CG\", \"CH\", \"DD\", \"DL\", \"DN\", \"GA\", \"GJ\", \"HR\",\n        \"HP\", \"JH\", \"JK\", \"KA\", \"KL\", \"LA\", \"LD\", \"MH\", \"ML\", \"MN\", \"MP\", \"MZ\",\n        \"NL\", \"OD\", \"PB\", \"PY\", \"RJ\", \"SK\", \"TN\", \"TR\", \"TS\", \"UK\", \"UP\", \"WB\",\n    }\n\n    def _is_valid_verhoeff(num_digits):\n        c = 0\n        n = len(num_digits)\n        for i in range(n):\n            digit = int(num_digits[n - 1 - i])\n            c = verhoeff_d[c][verhoeff_p[i % 8][digit]]\n        return c == 0\n\n    texts = inputs.get(\"texts\", [])\n    modified_texts = []\n    changed = False\n\n    for orig_text in texts:\n        if not isinstance(orig_text, str):\n            modified_texts.append(orig_text)\n            continue\n\n        text = orig_text\n\n        # 1. Indian Mobile Numbers (+91 / 0 optional, 10 digits starting 6-9, supports 5-5 split)\n        text = regex_replace(\n            r\"(?<![\\dA-Za-z])(?:(?:\\+?91|0)[\\-\\s]?)?[6-9]\\d{4}[\\-\\s]?\\d{5}(?!\\d)\",\n            \"[PHONE_MASKED]\",\n            text,\n        )\n\n        # 2. Aadhaar Numbers (12 digits starting 2-9; Verhoeff validated or 4-4-4 grouped)\n        aadhaar_hits = regex_find_all(\n            r\"(?<![\\d+A-Za-z])[2-9]\\d{3}[\\s\\-]?\\d{4}[\\s\\-]?\\d{4}(?!\\d)\",\n            text,\n        )\n        for cand in aadhaar_hits:\n            digits = \"\".join(ch for ch in cand if \"0\" <= ch <= \"9\")\n            if len(digits) == 12 and (_is_valid_verhoeff(digits) or \" \" in cand or \"-\" in cand):\n                text = text.replace(cand, \"[AADHAAR_MASKED]\")\n\n        # 3. PAN Card (5 uppercase letters + 4 digits + 1 letter)\n        text = regex_replace(\n            r\"(?<![A-Z0-9])[A-Z]{5}[0-9]{4}[A-Z](?![A-Z0-9])\",\n            \"[PAN_MASKED]\",\n            text,\n        )\n\n        # 4. Indian UPI Handles (VPA)\n        text = regex_replace(\n            r\"(?i)(?<![a-z0-9.\\-_])[a-z0-9.\\-_]{2,64}@(?:okhdfcbank|okaxis|okicici|oksbi|paytm|upi|ybl|ibl|axl|ptaxis|ptyes|federal|kotak|apl|postbank|icici|sbi|hdfcbank|axisbank|slice|jupiteraxis)(?![a-z0-9.\\-_])\",\n            \"[UPI_ID_MASKED]\",\n            text,\n        )\n\n        # 5. Email Addresses\n        text = regex_replace(\n            r\"(?<![a-zA-Z0-9._%+\\-])[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-zA-Z]{2,}(?![a-zA-Z0-9.\\-_])\",\n            \"[EMAIL_MASKED]\",\n            text,\n        )\n\n        # 6. RBI IFSC Codes\n        text = regex_replace(\n            r\"(?i)(?<![A-Z0-9])[A-Z]{4}0[A-Z0-9]{6}(?![A-Z0-9])\",\n            \"[IFSC_MASKED]\",\n            text,\n        )\n\n        # 7. Voter ID / EPIC\n        text = regex_replace(\n            r\"(?<![A-Z0-9])[A-Z]{3}[0-9]{7}(?![A-Z0-9])\",\n            \"[VOTER_ID_MASKED]\",\n            text,\n        )\n\n        # 8. State Driving Licenses (validated against 36 Indian State/UT codes)\n        dl_hits = regex_find_all(\n            r\"(?i)(?<![A-Z0-9])[A-Z]{2}[\\-\\s]?[0-9]{2}[\\-\\s]?[0-9]{4}[\\-\\s]?[0-9]{7}(?![A-Z0-9])\",\n            text,\n        )\n        for cand in dl_hits:\n            if cand[:2].upper() in indian_states:\n                text = text.replace(cand, \"[DRIVING_LIC_MASKED]\")\n\n        # 9. Indian Passport (context-gated)\n        if regex_match(r\"(?i)\\b(?:passport|visa)\\b\", text):\n            text = regex_replace(\n                r\"(?<![A-Z0-9])[A-Za-z][1-9][0-9]{6}(?![A-Z0-9])\",\n                \"[PASSPORT_MASKED]\",\n                text,\n            )\n\n        if text != orig_text:\n            changed = True\n        modified_texts.append(text)\n\n    if changed:\n        return modify(texts=modified_texts)\n    return allow()"
   }
 }

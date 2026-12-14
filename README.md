@@ -20,6 +20,7 @@ Learn more: [LiteLLM Custom Code Guardrails Documentation](https://docs.litellm.
 |------|----------|------|-------------|
 | `pii_detector` | 🔒 Security | Request | Detects and blocks PII (SSNs, credit cards, phones) |
 | `pii_redactor` | 🔒 Security | Request | Redacts PII with `[REDACTED]` markers |
+| `indian_pii_redactor` | 🔒 Security | Request | Redacts Indian PII (Verhoeff Aadhaar, PAN, +91, UPI, IFSC, Voter ID, DL, Passport) |
 | `prompt_injection_detector` | 🔒 Security | Request | Detects jailbreak and injection attempts |
 | `api_key_detector` | 🔒 Security | Request | Prevents accidental API key exposure |
 | `url_validator` | 🔒 Security | Request | Blocks suspicious URLs and phishing domains |
