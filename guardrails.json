@@ -1,4 +1,19 @@
 {
+  "betterprivacy_iban": {
+    "name": "BetterPrivacy IBAN Redactor",
+    "description": "Locally mask DE, AT, ES, FR, GB and NL IBAN formats in plain text without sending messages to an external service. Pattern matching only, no checksum validation or Tarnkappe model.",
+    "category": "security",
+    "tags": [
+      "pii",
+      "iban",
+      "privacy",
+      "redaction"
+    ],
+    "author": "BetterPrivacy",
+    "version": "0.1.0",
+    "input_type": "request",
+    "code": "def apply_guardrail(inputs, request_data, input_type):\n    \"\"\"Mask common IBAN formats locally. No remote calls or checksum validation.\"\"\"\n    if input_type != \"request\":\n        return allow()\n    if inputs.get(\"images\") or inputs.get(\"tool_calls\") or inputs.get(\"tools\"):\n        return block(\"IBAN redaction only supports text messages\")\n    texts = inputs.get(\"texts\", [])\n    if not texts:\n        return block(\"IBAN redaction requires text\")\n    pattern = (\n        r\"(?i)\\b(?:\"\n        r\"DE(?:[ -]?[0-9]){20}|AT(?:[ -]?[0-9]){18}|ES(?:[ -]?[0-9]){22}|\"\n        r\"FR(?:[ -]?[0-9]){12}(?:[ -]?[a-z0-9]){11}(?:[ -]?[0-9]){2}|\"\n        r\"NL(?:[ -]?[0-9]){2}(?:[ -]?[a-z]){4}(?:[ -]?[0-9]){10}|\"\n        r\"GB(?:[ -]?[0-9]){2}(?:[ -]?[a-z]){4}(?:[ -]?[0-9]){14}\"\n        r\")\\b\"\n    )\n    masked = [regex_replace(text=text, pattern=pattern, replacement=\"[IBAN]\") for text in texts]\n    if masked == texts:\n        return allow()\n    return modify(texts=masked)\n"
+  },
   "pii_detector": {
     "name": "PII Detector",
     "description": "Detects and blocks personally identifiable information like SSNs, credit cards, and phone numbers",
