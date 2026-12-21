@@ -20,6 +20,7 @@ Learn more: [LiteLLM Custom Code Guardrails Documentation](https://docs.litellm.
 |------|----------|------|-------------|
 | `pii_detector` | 🔒 Security | Request | Detects and blocks PII (SSNs, credit cards, phones) |
 | `pii_redactor` | 🔒 Security | Request | Redacts PII with `[REDACTED]` markers |
+| `betterprivacy_iban` | 🔒 Security | Request | Masks German, Austrian, Spanish, French, Dutch and UK IBAN formats locally with `[IBAN]` |
 | `prompt_injection_detector` | 🔒 Security | Request | Detects jailbreak and injection attempts |
 | `api_key_detector` | 🔒 Security | Request | Prevents accidental API key exposure |
 | `url_validator` | 🔒 Security | Request | Blocks suspicious URLs and phishing domains |
